@@ -213,7 +213,7 @@ const T = {
     stamp: { called: "CALLED IT", again: "NOT THIS TIME", yours: "YOURS", new: "NOT ASKED" }, error: "The data in this page can't be read"
   },
   zh: {
-    title: (n) => `${n} 件事，是怎么做出来的`, empty: "笔记本还是空的", emptyLead: "用 human-learning-loop 做一件事，第一篇笔记就会出现在这里。",
+    title: (n) => (n === 1 ? "这件事是怎么做出来的" : `${n} 件事，是怎么做出来的`), empty: "笔记本还是空的", emptyLead: "用 human-learning-loop 做一件事，第一篇笔记就会出现在这里。",
     lead: "想知道什么就在这里问，不会混进干活的对话。", about: "问哪一篇", all: "全部笔记", label: "你的问题", hint: "为什么这样做？如果换成……会怎样？我想改成另一种感觉，该怎么说？",
     ask: "问", thinking: "正在想……", cost: "由你自己的 Claude 看着笔记回答，问和答都跟着这一页保存。", copy: "复制，去书房问", copied: "已复制", study: "文件自己不会问 AI。把它贴进同一个文件夹里的第二个对话，那里就是你的书房。",
     cut: "回答被截断了。", failed: "没有等到回答，过一分钟再试。", notes: "笔记", more: "整篇笔记", askThis: "问这一篇", asked: "问过的", none: "还没有。",
