@@ -86,6 +86,17 @@ test("from a new card to a page, on the command line", () => {
   assert.ok(fs.existsSync(loop("page").trim()))
 })
 
+test("every installer can read the skill's name and description", () => {
+  const head = /^---\n([\s\S]*?)\n---\n/.exec(fs.readFileSync(new URL("../skills/human-learning-loop/SKILL.md", import.meta.url), "utf8").replace(/\r\n/g, "\n"))[1]
+  for (const line of head.split("\n")) {
+    const [, key, value] = /^([a-z-]+): (\S.*)$/.exec(line)
+    // Claude Code forgives these; strict YAML readers drop the whole skill.
+    assert.ok(!/: | #|:$/.test(value) && !/^["'[{&*!|>%@`-]/.test(value), `"${key}" needs quotes in YAML`)
+    if (key === "name") assert.equal(value, "human-learning-loop")
+    if (key === "description") assert.ok([...value].length <= 1024, "the description is longer than 1,024 characters")
+  }
+})
+
 test("the page holds every note, with its project, title and text", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "notes-"))
   fs.mkdirSync(path.join(dir, "notes", "Shop"), { recursive: true })
