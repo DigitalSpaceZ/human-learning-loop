@@ -1,0 +1,18 @@
+{
+  "name": "human-learning-loop",
+  "owner": { "name": "DigitalSpaceZ" },
+  "metadata": { "description": "You direct, the AI builds, and every answer makes your next instruction better." },
+  "plugins": [
+    {
+      "name": "human-learning-loop",
+      "description": "Every answer shows how the work was made and what you could say next. A private notebook, a separate room for questions, and a memory of what you asked.",
+      "source": "./",
+      "strict": false,
+      "author": { "name": "DigitalSpaceZ" },
+      "homepage": "https://github.com/DigitalSpaceZ/human-learning-loop",
+      "license": "MIT",
+      "category": "learning",
+      "skills": ["./skills/human-learning-loop"]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+ "lang": "en",
+ "cards": [
+  {
+   "id": "answers-first",
+   "in": "Judging a test",
+   "idea": "Who set the answers, and when",
+   "asks": [
+    {
+     "scene": "The AI reports: with the new feature it got 18 of 20 questions right, without it only 11. You ask who decided what counts as right. It says: \"After both sides had answered, I went through them and judged each one.\"",
+     "ask": "What should worry you most?",
+     "choices": [
+      "Nothing: an AI marks more fairly than a person",
+      "The marker knew whose answer was whose",
+      "Only 20 questions: the gap is probably luck"
+     ],
+     "right": 1
+    }
+   ],
+   "truth": "The marker could see which side it was marking. Fix the answers before the race, and let code do the marking.",
+   "plain": "It's a teacher marking their own child's exam. No cheating needed: every borderline answer just leans one way. Cover the names and it's fair. Where this breaks: the AI has no family feeling. It leans towards what it has just built, and towards what you hope to hear.",
+   "exact": "Once the marker knows the groups, the error is no longer random, and more questions won't wash it out. Either write the answers down first, or have someone mark who doesn't know the groups. As for luck: a gap of 7, all in one direction, happens by chance about 1.6% of the time, so 20 questions is not the problem here.",
+   "spot": "When you hear \"it improved by this much\", ask two things: who set the answers, and was that before or after the race?",
+   "made": "2026-12-16",
+   "picks": []
+  },
+  {
+   "id": "stock-expires",
+   "in": "Keeping answers",
+   "idea": "Which answers go stale",
+   "asks": [
+    {
+     "scene": "A library holds three answers, each checked against a good source. Three weeks later another AI uses them without looking again.",
+     "ask": "Which one is most likely to be wrong by now?",
+     "choices": [
+      "A company's revenue last quarter",
+      "Which rocket stage was caught in a test flight",
+      "What an AI model costs to use"
+     ],
+     "right": 2
+    }
+   ],
+   "truth": "The price. In our own library one model's price doubled on 1 December, and the stored answer still showed the old one two weeks later.",
+   "plain": "Tins and milk. What has happened is a tin: it keeps. What something is now is milk: it needs a date on it. Where this breaks: you can smell bad milk. A stale answer looks exactly like a fresh one.",
+   "exact": "\"Last quarter's revenue\" is about a stretch of the past, and only a correction changes it. \"The price\" is about now, so the same sentence turns from true to false while nobody touches it. A check only shows that it was right on the day of the check.",
+   "spot": "When something is marked \"checked\", ask whether it is about a moment in the past or about now. If it is about now, look for the date.",
+   "made": "2026-12-16",
+   "picks": []
+  },
+  {
+   "id": "fingerprint",
+   "in": "Trusting a record",
+   "idea": "Sealed is not the same as unselected",
+   "asks": [
+    {
+     "scene": "A show publishes the fingerprint (hash) of each debate's full record before the episode airs. Change one letter afterwards and the fingerprint no longer fits. A viewer suspects that three debates were held and the best one was picked.",
+     "ask": "Does the fingerprint settle that?",
+     "choices": [
+      "No, it only covers changes to this one record",
+      "Yes, if every debater has confirmed the record",
+      "Yes, the record can't be changed any more"
+     ],
+     "right": 0
+    }
+   ],
+   "truth": "No. It shows that nothing was changed after it was published. It says nothing about what was chosen before.",
+   "plain": "It's a seal across the flap of an envelope. It shows that nobody swapped the letter. It doesn't show that you didn't write two others. Where this breaks: a wax seal can be forged; a fingerprint practically can't.",
+   "exact": "A hash is a number of fixed length worked out from the content; change one letter and all of it changes. So it locks one record. Choosing happens before the lock, where it can't see. To settle the doubt, announce beforehand when, on what topic and how many debates will be held.",
+   "spot": "When someone shows you that something can't be tampered with, ask what happened before it was locked, and how many others there were.",
+   "made": "2026-12-16",
+   "picks": []
+  }
+ ]
+}

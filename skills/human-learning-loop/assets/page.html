@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Human learning loop</title>
+<meta name="claude:search" content="A private notebook on how pieces of work were made with AI, with a box to ask about them. Each note shows the words that started the work, the steps, the prompts, the choices and what is still open. Questions and answers are kept, away from the conversation that does the work. Looks like a blue running track around a question box. Also called a making-of log, a learning log or a study room for people who direct AI.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--track:light-dark(#1d5fa6,#143e6c);--bg:light-dark(#fff,#0f1318);--ink:light-dark(#10161d,#e8eef5);--soft:light-dark(#55606c,#a3afbc);--rule:light-dark(#10161d,#5d6a78);--blue:light-dark(#1d5fa6,#8fc1f5);--red:light-dark(#bf3f28,#ff8a70);--wash:light-dark(#eaf2fa,#1a2733)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,56px) max(16px,calc((100vw - 1000px)/2))}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1{font-size:clamp(31px,5.2vw,50px);line-height:1.12;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:800}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:is(button,select,textarea,summary,a):focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.num{font-family:"Bahnschrift","DIN Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-stretch:75%;font-weight:700;font-variant-numeric:tabular-nums}
+.track{background:var(--track);color:#fff}
+.top{font-weight:650;font-size:16px;margin-bottom:16px}
+.lead{font-size:18px;margin-top:10px;max-width:40em}
+
+/* the question box, with the track running around it */
+.field{margin:clamp(28px,3.8vw,44px) clamp(14px,2.6vw,28px) 14px;background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(18px,3vw,32px);box-shadow:0 0 0 2px #fff,0 0 0 12px var(--track),0 0 0 14px #fff,0 0 0 24px var(--track),0 0 0 26px #fff}
+.field label{font-weight:700;display:block;margin-bottom:8px}
+select,textarea{width:100%;background:var(--bg);border:2px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:17px}
+select{min-height:48px;margin-bottom:12px}
+textarea{min-height:96px;resize:vertical;display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.row small{color:var(--soft);font-size:14px;flex:1 1 220px}
+.go{min-height:48px;background:var(--track);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700}
+.go:disabled{opacity:.6;cursor:default}
+.answer{margin-top:20px;border-top:2px solid var(--rule);padding-top:16px}
+
+/* notes */
+section+section{margin-top:clamp(38px,5vw,62px)}
+article{border-top:2px solid var(--rule);padding-block:20px 22px}
+h2+article{margin-top:18px}
+article>h3{font-size:22px;line-height:1.3;font-weight:750}
+.in{color:var(--soft);font-weight:500;font-size:15px}
+.first{margin-top:8px;max-width:46em}
+summary{cursor:pointer;font-weight:650;color:var(--blue);min-height:44px;display:flex;align-items:center;width:fit-content}
+.acts{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:6px}
+.plain{background:none;border:0;padding:0;min-height:44px;font-weight:650;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.md{max-width:48em}
+.md>*+*{margin-top:12px}
+.md h4{font-size:18px;font-weight:750;margin-top:26px}
+.md ul,.md ol{padding-left:1.4em}
+.md li+li{margin-top:6px}
+.md pre{overflow-x:auto;white-space:pre-wrap;background:var(--wash);border-radius:10px;padding:14px 16px;font:14.5px/1.6 ui-monospace,Consolas,monospace}
+.md code{font:.92em ui-monospace,Consolas,monospace;background:var(--wash);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.md pre code{background:none;padding:0}
+.md blockquote{margin:0;padding-left:16px;border-left:3px solid var(--blue)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:start;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 35%,transparent);min-width:7em}
+.asked b{display:block;font-size:18px}
+.none{color:var(--soft);margin-top:12px}
+
+/* the quiz, for those who want it */
+.quiz{margin-top:14px;max-width:46em}
+.q{font-weight:750;font-size:21px;line-height:1.4;margin:12px 0 14px}
+.picks{display:grid;gap:10px}
+.pick{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:54px;text-align:start;background:none;border:2px solid var(--rule);border-radius:12px;padding:11px 16px}
+button.pick:hover{background:var(--wash)}
+.pick .num{font-size:22px;color:var(--blue)}
+.pick.true{border-color:var(--blue);background:var(--wash);font-weight:650}
+.pick.off{border-color:transparent;color:var(--soft)}
+.pick em{font-style:normal;font-size:14px;font-weight:650;color:var(--blue)}
+.pick em.mine{color:var(--red)}
+.after{display:grid;gap:14px;margin-top:20px}
+.after h4{font-size:16px;font-weight:750}
+.stamp{display:inline-block;justify-self:start;font:800 22px/1.15 "Impact","Haettenschweiler","PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.03em;padding:.34em .62em;border:3px solid currentColor;outline:1.5px solid currentColor;outline-offset:2.5px;border-radius:5px;transform:rotate(-4deg);white-space:nowrap;-webkit-mask:var(--grain) 0 0/190px;mask:var(--grain) 0 0/190px;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 5.1'/%3E%3C/filter%3E%3Crect width='190' height='190' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[lang^=zh] .stamp{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.called,.yours{color:var(--blue)}.again{color:var(--red)}.new{color:var(--soft);border-style:dashed;outline:0}
+.yours{background:var(--blue);color:var(--bg);border-color:var(--bg);outline-color:var(--blue)}
+.small{font-size:15px}
+.idea{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding-block:10px;border-top:1px solid color-mix(in srgb,var(--rule) 35%,transparent)}
+.idea small{display:block;color:var(--soft);font-size:14px}
+.error{background:#fff;color:#8f2a18;border-radius:10px;padding:14px 18px;margin-top:18px}
+@media(max-width:700px){.field{margin-inline:10px;box-shadow:0 0 0 2px #fff,0 0 0 8px var(--track),0 0 0 10px #fff}.pick{grid-template-columns:1.3em minmax(0,1fr)}.pick em{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="band track">
+  <p class="top" id="top"></p>
+  <h1 id="title">Human learning loop</h1>
+  <p class="lead" id="lead"></p>
+  <div class="field" id="field" hidden></div>
+</header>
+<main class="band" id="main"></main>
+
+<script type="application/json" id="data">
+{
+ "lang": "en",
+ "notes": [{ "id": "example/first", "project": "Example", "title": "A first note", "updated": "2026-12-17", "md": "One paragraph that can be read alone.\n\n## How it was made\n\n- The first step" }],
+ "cards": []
+}
+</script>
+<script>
+/* loop:start */
+// Where an idea stands. Only right calls on different days count: one lucky click, or two on the same
+// afternoon, don't show that it stuck. A wrong call starts the count again and brings the idea back tomorrow.
+const GAP = 3
+const WAIT = [3, 14, 45, 120]
+function addDays(day, n) { return new Date(Date.parse(day + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10) }
+function stateOf(card, today) {
+  const picks = (card.picks || []).map((p) => ({ on: p.on, right: p.pick === (card.asks[p.ask || 0] || card.asks[0]).right })).sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : 0))
+  if (!picks.length) return { state: "new", due: true, next: today, first: null }
+  let days = []
+  for (const p of picks) {
+    if (!p.right) days = []
+    else if (!days.length || addDays(days[days.length - 1], GAP) <= p.on) days.push(p.on)
+  }
+  const last = picks[picks.length - 1]
+  const next = addDays(last.on, last.right ? WAIT[Math.min(days.length, WAIT.length) - 1] : 1)
+  return { state: days.length >= 2 ? "yours" : last.right ? "called" : "again", due: next <= today, next, first: picks[0].right }
+}
+// The next question about an idea: a new situation while there is one left, else the last one again.
+function askOf(card) { return Math.min((card.picks || []).length, card.asks.length - 1) }
+/* loop:end */
+</script>
+<script>
+{
+const T = {
+  en: {
+    title: (n) => (n === 1 ? "How one piece of work was made" : `How ${n} pieces of work were made`), empty: "The notebook is empty", emptyLead: "Work on something with the human-learning-loop skill, and its first note appears here.",
+    lead: "Ask anything here. It stays out of the conversation that does the work.", about: "About", all: "All notes", label: "Your question", hint: "Why was it done this way? What would happen if…? How do I say that I want it different?",
+    ask: "Ask", thinking: "Thinking…", cost: "Answered by your own Claude from the note. Question and answer are kept with this page.", copy: "Copy for the study", copied: "Copied", study: "A file can't ask an AI. Paste this into a second conversation in the same folder: that one is your study.",
+    cut: "The answer was cut short.", failed: "No answer came. Try again in a minute.", notes: "Notes", more: "The whole note", askThis: "Ask about this", asked: "Asked so far", none: "Nothing yet.",
+    quiz: "Test yourself", quizNote: "An extra, for when you feel like it.", due: "due now", back: "comes back", noneDue: "Nothing is due today.", really: "What happened", mine: "Your call", plain: "In plain words", exact: "Exactly", spot: "How to see it yourself next time", next: "Next one",
+    stamp: { called: "CALLED IT", again: "NOT THIS TIME", yours: "YOURS", new: "NOT ASKED" }, error: "The data in this page can't be read"
+  },
+  zh: {
+    title: (n) => `${n} 件事，是怎么做出来的`, empty: "笔记本还是空的", emptyLead: "用 human-learning-loop 做一件事，第一篇笔记就会出现在这里。",
+    lead: "想知道什么就在这里问，不会混进干活的对话。", about: "问哪一篇", all: "全部笔记", label: "你的问题", hint: "为什么这样做？如果换成……会怎样？我想改成另一种感觉，该怎么说？",
+    ask: "问", thinking: "正在想……", cost: "由你自己的 Claude 看着笔记回答，问和答都跟着这一页保存。", copy: "复制，去书房问", copied: "已复制", study: "文件自己不会问 AI。把它贴进同一个文件夹里的第二个对话，那里就是你的书房。",
+    cut: "回答被截断了。", failed: "没有等到回答，过一分钟再试。", notes: "笔记", more: "整篇笔记", askThis: "问这一篇", asked: "问过的", none: "还没有。",
+    quiz: "想考考自己", quizNote: "额外的，想做再做。", due: "现在可以做", back: "下次回来", noneDue: "今天没有到期的。", really: "实际是这样", mine: "你选的", plain: "打个比方", exact: "严谨地说", spot: "下次怎么自己看出来", next: "下一个",
+    stamp: { called: "判断对了", again: "这次没对", yours: "真会了", new: "还没问" }, error: "这一页的数据读不出来"
+  }
+}
+// What the reader's own Claude is told before every question.
+const RULES = `You help someone who directs AI, and may not write code, to understand how a piece of work was made, so that their next instruction is better. Answer in the language of the question. Answer first. Then show how a person who knows the field would think about such a question. End with one sentence the reader could say to an AI next. For facts about the work use only the note; if it doesn't say, say that it doesn't. Mark general knowledge as general. Plain words, under 300 words, no headings.`
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
+const day = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10) }
+
+// Just enough Markdown for notes and answers. Everything is escaped before any tag is added.
+const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+const markdown = (text) => {
+  const out = []
+  const lines = String(text).split("\n")
+  for (let i = 0; i < lines.length; i++) {
+    const take = (test, strip) => { const got = []; while (i < lines.length && test.test(lines[i])) got.push(lines[i++].replace(strip, "")); i--; return got }
+    const line = lines[i]
+    if (/^\s*(`{3,})/.test(line)) { const end = /^\s*(`{3,})/.exec(line)[1]; const code = []; while (++i < lines.length && !lines[i].trim().startsWith(end)) code.push(lines[i]); out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`) }
+    else if (/^#{1,6} /.test(line)) out.push(`<h4>${inline(line.replace(/^#+ /, ""))}</h4>`)
+    else if (/^\s*[-*] /.test(line)) out.push(`<ul>${take(/^\s*[-*] /, /^\s*[-*] /).map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`)
+    else if (/^\s*\d+[.)] /.test(line)) out.push(`<ol>${take(/^\s*\d+[.)] /, /^\s*\d+[.)] /).map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`)
+    else if (/^>/.test(line)) out.push(`<blockquote>${take(/^>/, /^> ?/).map(inline).join("<br>")}</blockquote>`)
+    else if (/^\|/.test(line)) { const rows = take(/^\|/, /^$/).filter((r) => !/^\|[\s:|-]+\|?\s*$/.test(r)).map((r) => r.replace(/^\||\|\s*$/g, "").split("|")); out.push(`<div class="scroll"><table>${rows.map((r, k) => `<tr>${r.map((c) => `<t${k ? "d" : "h"}>${inline(c.trim())}</t${k ? "d" : "h"}>`).join("")}</tr>`).join("")}</table></div>`) }
+    else if (line.trim()) out.push(`<p>${take(/^(?!\s*[-*] |\s*\d+[.)] |#|>|\||\s*```)\s*\S/, /^$/).map(inline).join("<br>")}</p>`)
+  }
+  return out.join("")
+}
+
+const start = () => {
+  const data = JSON.parse($("data").textContent)
+  const t = T[String(data.lang).startsWith("zh") ? "zh" : "en"]
+  document.documentElement.lang = data.lang || "en"
+  const notes = data.notes || []
+  const cards = (data.cards || []).map((c) => ({ ...c, picks: [...(c.picks || [])] }))
+  const KEY = "human-learning-loop"
+  const kept = (what) => { try { return JSON.parse(localStorage.getItem(`${KEY}:${what}`)) || [] } catch { return [] } }
+  const keep = (what, list) => { try { localStorage.setItem(`${KEY}:${what}`, JSON.stringify(list)) } catch {} }
+  let sample = null
+  let db = null
+  let asked = []
+  let quiz = null
+
+  $("top").textContent = ["Human Learning Loop", data.person].filter(Boolean).join(" · ")
+  $("title").textContent = notes.length ? t.title(notes.length) : t.empty
+  $("lead").textContent = notes.length ? t.lead : t.emptyLead
+
+  // Ask. On claude.ai the reader's own Claude answers; in a plain file the box copies the question for the study.
+  const box = () => {
+    if (!notes.length) return
+    const draft = $("question") ? $("question").value : ""
+    const about = $("about") ? $("about").value : data.show || notes[0].id
+    $("field").hidden = false
+    $("field").innerHTML = `<label for="about">${t.about}</label><select id="about">${notes.map((n) => `<option value="${esc(n.id)}">${esc(n.title)}</option>`).join("")}</select>
+      <label for="question">${t.label}</label><textarea id="question" placeholder="${esc(t.hint)}"></textarea>
+      <div class="row"><button class="go" id="go">${sample ? t.ask : t.copy}</button><small id="say">${sample ? t.cost : t.study}</small></div><div class="answer md" id="answer" hidden></div>`
+    $("question").value = draft
+    $("about").value = about
+    $("go").onclick = () => { const q = $("question").value.trim(); if (!q) return $("question").focus(); sample ? ask(q) : copy(q) }
+  }
+  const copy = async (q) => {
+    const note = notes.find((n) => n.id === $("about").value)
+    const text = `/human-learning-loop ${note.title}: ${q}`
+    try { await navigator.clipboard.writeText(text); $("go").textContent = t.copied } catch { $("question").value = text; $("question").select() }
+  }
+  const ask = async (q) => {
+    const note = notes.find((n) => n.id === $("about").value)
+    const before = asked.filter((x) => x.note === note.id).slice(-4).map((x) => `Q: ${x.q}\nA: ${x.a}`).join("\n\n")
+    const prompt = [RULES, data.me && `WHAT IS KNOWN ABOUT THE READER\n${data.me}`, `THE NOTE\n# ${note.title}\n${note.md}`, before && `ASKED BEFORE ABOUT THIS NOTE\n${before}`, `THE QUESTION\n${q}`].filter(Boolean).join("\n\n")
+    $("go").disabled = true
+    $("go").textContent = t.thinking
+    $("answer").hidden = false
+    $("answer").innerHTML = ""
+    try {
+      const { text, truncated } = await sample(prompt, { cache: false, onText: ({ text }) => { $("answer").innerHTML = markdown(text) } })
+      $("answer").innerHTML = markdown(text) + (truncated ? `<p><small>${t.cut}</small></p>` : "")
+      const entry = { note: note.id, q, a: text, on: day(), at: Date.now() }
+      asked.push(entry)
+      if (db) await db.doc(`questions/${entry.at}`).set(entry).catch(() => keep("questions", [...kept("questions"), entry]))
+      else keep("questions", [...kept("questions"), entry])
+      $("question").value = ""
+      list()
+    } catch (error) {
+      if (/^(not_|sampling_|capability_)/.test(String(error && error.code))) { sample = null; box() } else { $("answer").innerHTML = `<p>${t.failed}</p>` }
+    }
+    if ($("go")) { $("go").disabled = false; $("go").textContent = sample ? t.ask : t.copy }
+  }
+
+  const first = (md) => (String(md).split(/\n\s*\n/).find((p) => p.trim() && !/^[#>|`\-*]/.test(p.trim())) || "").trim()
+  const list = () => {
+    const open = new Set([...document.querySelectorAll("main details[open]")].map((d) => d.dataset.id))
+    const name = (id) => (notes.find((n) => n.id === id) || { title: id }).title
+    const today = day()
+    $("main").innerHTML = (notes.length ? `<section><h2>${t.notes}</h2>${notes.map((n) => `<article id="n-${esc(n.id.replace(/[^\w-]/g, "-"))}"><h3>${esc(n.title)}</h3><p class="in">${esc([n.project, n.updated].filter(Boolean).join(" · "))}</p><p class="first">${inline(first(n.md))}</p><button class="plain" data-ask="${esc(n.id)}">${t.askThis}</button><details data-id="${esc(n.id)}"><summary>${t.more}</summary><div class="md">${markdown(n.md.replace(first(n.md), ""))}</div></details></article>`).join("")}</section>` : "") +
+      `<section><h2>${t.asked}</h2>${asked.length ? [...asked].sort((a, b) => b.at - a.at).map((x) => `<article class="asked"><b>${esc(x.q)}</b><p class="in">${esc(name(x.note))} · ${esc(x.on)}</p><div class="md" style="margin-top:8px">${markdown(x.a)}</div></article>`).join("") : `<p class="none">${t.none}</p>`}</section>` +
+      (cards.length ? `<section><h2>${t.quiz}</h2><details data-id="quiz"><summary>${t.quizNote}</summary><div class="quiz" id="quiz"></div>${cards.map((c) => { const s = stateOf(c, today); return `<div class="idea"><div><b>${esc(c.idea)}</b><small>${esc([c.in, s.due ? t.due : `${t.back} ${s.next}`].filter(Boolean).join(" · "))}</small></div><span class="stamp small ${s.state}">${t.stamp[s.state]}</span></div>` }).join("")}</details></section>` : "")
+    for (const d of document.querySelectorAll("main details")) if (open.has(d.dataset.id)) d.open = true
+    for (const b of document.querySelectorAll("[data-ask]")) b.onclick = () => { $("about").value = b.dataset.ask; $("field").scrollIntoView({ block: "center" }); $("question").focus() }
+    test()
+  }
+
+  const test = () => {
+    if (!$("quiz")) return
+    if (!quiz || (quiz.shown === null && quiz.card.picks.length)) { const c = cards.find((x) => stateOf(x, day()).due); quiz = c ? { card: c, use: askOf(c), shown: null } : null }
+    if (!quiz) { $("quiz").innerHTML = `<p class="none">${t.noneDue}</p>`; return }
+    const { card, use, shown } = quiz
+    const q = card.asks[use]
+    const part = (name, words) => (words ? `<div><h4>${name}</h4><p>${esc(words)}</p></div>` : "")
+    $("quiz").innerHTML = `<p class="in">${esc(card.in || "")}</p><p>${esc(q.scene)}</p><p class="q">${esc(q.ask)}</p><div class="picks">${q.choices.map((c, i) => (shown === null ? `<button class="pick" data-i="${i}"><span class="num">${"ABCD"[i]}</span><span>${esc(c)}</span></button>` : `<div class="pick ${i === q.right ? "true" : i === shown ? "" : "off"}"><span class="num">${"ABCD"[i]}</span><span>${esc(c)}</span>${i === q.right ? `<em>${t.really}</em>` : i === shown ? `<em class="mine">${t.mine}</em>` : ""}</div>`)).join("")}</div>
+      ${shown === null ? "" : `<div class="after"><span class="stamp ${shown === q.right ? "called" : "again"}">${t.stamp[shown === q.right ? "called" : "again"]}</span><p><b>${esc(q.truth || card.truth)}</b></p>${part(t.plain, card.plain)}${part(t.exact, card.exact)}${part(t.spot, card.spot)}<button class="go" id="next">${t.next}</button></div>`}<p style="height:14px"></p>`
+    for (const b of $("quiz").querySelectorAll("[data-i]")) b.onclick = () => {
+      const pick = { card: card.id, ask: use, pick: +b.dataset.i, on: day() }
+      quiz.shown = pick.pick
+      card.picks.push({ on: pick.on, ask: pick.ask, pick: pick.pick })
+      const id = `${pick.card}--${pick.on}--${pick.ask}`
+      if (db) db.doc(`picks/${id}`).set(pick).catch(() => {})
+      else keep("picks", [...kept("picks"), pick])
+      list()
+    }
+    if ($("next")) $("next").onclick = () => { quiz = null; list() }
+  }
+
+  const take = (picks, questions) => {
+    for (const p of picks) { const c = cards.find((x) => x.id === p.card); if (c && !c.picks.some((q) => q.on === p.on && (q.ask || 0) === (p.ask || 0))) c.picks.push({ on: p.on, ask: p.ask || 0, pick: p.pick }) }
+    for (const q of questions) if (!asked.some((x) => x.at === q.at)) asked.push(q)
+  }
+  take(kept("picks"), [...(data.questions || []), ...kept("questions")])
+  box()
+  list()
+  if (window.claude && window.claude.use) {
+    window.claude.use("sample").then((s) => { sample = s; if (s) box() }, () => {})
+    window.claude.use("db").then(async (store) => {
+      if (!store) return
+      const [picks, questions] = await Promise.all(["picks", "questions"].map(async (name) => (await store.collection(name).get()).docs.map((d) => d.data())))
+      db = store
+      take(picks, questions)
+      for (const q of kept("questions")) if (!questions.some((x) => x.at === q.at)) await store.doc(`questions/${q.at}`).set(q)
+      list()
+    }).catch(() => {})
+  }
+}
+try {
+  start()
+} catch (error) {
+  const p = document.createElement("p")
+  p.className = "error"
+  p.textContent = `${T.en.error} / ${T.zh.error}: ${error.message}`
+  document.querySelector("header").append(p)
+}
+}
+</script>
+</body>
+</html>
