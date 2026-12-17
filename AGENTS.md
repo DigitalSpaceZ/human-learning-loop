@@ -7,7 +7,8 @@ One skill, in `skills/human-learning-loop`. Keep it small. It is seasoning, not 
 - **A notebook is private.** `examples/notebook` is invented. Never put a real one here.
 - **The quiz rules live in the page**, between `/* loop:start */` and `/* loop:end */` in `skills/human-learning-loop/assets/page.html`. `scripts/loop.mjs` reads that code from the page. Change a rule there, and only there. Code says where an idea stands, never the AI.
 - **No packages, nothing from the network** in the page or the script. Node 18 or later.
-- `README.md` is the source, `README.zh-CN.md` its Chinese version. Change them together. Every number in them was measured; measure again before changing one.
+- `README.md` and `README.zh-CN.md` say the same things, each written for its own readers rather than translated. Change them together. Open with why this exists, then what people run into, then what it does. Every number in them was measured; measure again before changing one.
+- **"Also worth a look"** is for projects with over 20,000 stars that had commits in at least 12 of the last 16 weeks. Check before adding one, and drop it when it goes quiet.
 
 Check with `node --test` and `claude plugin validate .`. After a change to the page, rebuild the example:
 

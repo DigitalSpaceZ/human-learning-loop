@@ -1,7 +1,7 @@
 {
   "name": "human-learning-loop",
   "owner": { "name": "DigitalSpaceZ" },
-  "metadata": { "description": "You direct, the AI builds, and every answer makes your next instruction better." },
+  "metadata": { "description": "AI keeps getting better. Can the person directing it keep up?" },
   "plugins": [
     {
       "name": "human-learning-loop",
