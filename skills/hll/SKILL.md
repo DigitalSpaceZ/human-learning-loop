@@ -1,11 +1,11 @@
 ---
-name: human-learning-loop
-description: Keeps the person who directs AI able to steer and judge the work. Answers that build, change or decide something also show how it was made (the route, the prompts, models and tools, the choice behind it, the words that would change it). A private notebook keeps the full story, learning questions get a conversation of their own, and what the person asks is remembered. Use for work done for someone who directs AI rather than writing the code, and whenever they ask how something was made or designed, why, whether it is any good, what each part does, how to think about it, how to word it for an AI, or what to learn from it, even when the question looks easy to answer directly. 中文：怎么做的, 怎么设计的, 用了什么提示词或模型, 为什么这样写, 写得合不合理, 每一句有什么用, 怎么跟 AI 说, 想自己会改, 看不懂, 教我.
+name: hll
+description: HLL, the Human Learning Loop. Keeps the person who directs AI able to steer and judge the work. Answers that build, change or decide something also show how it was made (the route, the prompts, models and tools, the choice behind it, the words that would change it). A private notebook keeps the full story, learning questions get a conversation of their own, and what the person asks is remembered. Use for work done for someone who directs AI rather than writing the code, and whenever they ask how something was made or designed, why, whether it is any good, what each part does, how to think about it, how to word it for an AI, or what to learn from it, even when the question looks easy to answer directly. Also when they say "HLL" or "HLL this". 中文：HLL 一下, 怎么做的, 怎么设计的, 用了什么提示词或模型, 为什么这样写, 写得合不合理, 每一句有什么用, 怎么跟 AI 说, 想自己会改, 看不懂, 教我.
 license: MIT
 compatibility: Works in any agent that can write files. The page and the quiz use Node 18 or later.
 ---
 
-# Human Learning Loop
+# HLL: Human Learning Loop
 
 The person directs and the AI builds. Someone who sees only results can only say "good" or "not good". Someone who sees how a result was made can say what to change. So build, show how, let them steer, and remember what they needed. Each round, their next instruction gets better.
 
@@ -55,6 +55,6 @@ Learning questions fill up the conversation that does the work, and the two get 
 
 A skill is read only when something calls for it, and an easy question rarely does. What should happen in every answer belongs in the instructions file (`CLAUDE.md` or `AGENTS.md`). Offer this once, in their language, and add it only if they say yes:
 
-> **Human Learning Loop.** I direct, you build, and I want to direct better each time. A small change (a word, a colour, one line) gets one sentence, and none of what follows. When you build, design or decide something, add to the result how it was made (model, tool, the prompt that did the work), and the choice behind it with its price. After such work, or a question, end with how I could judge it myself, in a line, and one to three sentences I could say next. Keep the answer under about 350 words (600 Chinese characters) unless I ask for more: choose the few points that matter most and leave the rest for the notebook. Read `~/.human-learning-loop/me.md` before you explain, and keep the full story in my notebook with the human-learning-loop skill.
+> **Human Learning Loop.** I direct, you build, and I want to direct better each time. A small change (a word, a colour, one line) gets one sentence, and none of what follows. When you build, design or decide something, add to the result how it was made (model, tool, the prompt that did the work), and the choice behind it with its price. After such work, or a question, end with how I could judge it myself, in a line, and one to three sentences I could say next. Keep the answer under about 350 words (600 Chinese characters) unless I ask for more: choose the few points that matter most and leave the rest for the notebook. Read `~/.human-learning-loop/me.md` before you explain, and keep the full story in my notebook with the hll skill.
 
 If they want to be tested, see [references/quiz.md](references/quiz.md). Don't bring it up more than once.

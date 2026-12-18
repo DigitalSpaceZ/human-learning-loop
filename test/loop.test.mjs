@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import test from "node:test"
 import { fileURLToPath } from "node:url"
-import { build, faultsOfAsk, faultsOfCard, readNotes, rules, shuffled } from "../skills/human-learning-loop/scripts/loop.mjs"
+import { build, faultsOfAsk, faultsOfCard, readNotes, rules, shuffled } from "../skills/hll/scripts/loop.mjs"
 
 const { stateOf, askOf } = rules()
 const ask = { scene: "A scene.", ask: "What happens?", choices: ["this one", "that one", "the other"], right: 1 }
@@ -75,7 +75,7 @@ test("no text can break out of the page's data block", () => {
 test("from a new card to a page, on the command line", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "loop-"))
   const one = path.join(dir, "one.json")
-  const script = fileURLToPath(new URL("../skills/human-learning-loop/scripts/loop.mjs", import.meta.url))
+  const script = fileURLToPath(new URL("../skills/hll/scripts/loop.mjs", import.meta.url))
   const loop = (...args) => execFileSync(process.execPath, [script, ...args, "--home", dir], { encoding: "utf8" })
   fs.writeFileSync(one, JSON.stringify({ lang: "en", id: "c", idea: "i", truth: "t", plain: "p", exact: "e", spot: "s", asks: [ask] }))
   assert.match(loop("add", one, "--on", "2026-12-16"), /Kept/)
@@ -87,12 +87,12 @@ test("from a new card to a page, on the command line", () => {
 })
 
 test("every installer can read the skill's name and description", () => {
-  const head = /^---\n([\s\S]*?)\n---\n/.exec(fs.readFileSync(new URL("../skills/human-learning-loop/SKILL.md", import.meta.url), "utf8").replace(/\r\n/g, "\n"))[1]
+  const head = /^---\n([\s\S]*?)\n---\n/.exec(fs.readFileSync(new URL("../skills/hll/SKILL.md", import.meta.url), "utf8").replace(/\r\n/g, "\n"))[1]
   for (const line of head.split("\n")) {
     const [, key, value] = /^([a-z-]+): (\S.*)$/.exec(line)
     // Claude Code forgives these; strict YAML readers drop the whole skill.
     assert.ok(!/: | #|:$/.test(value) && !/^["'[{&*!|>%@`-]/.test(value), `"${key}" needs quotes in YAML`)
-    if (key === "name") assert.equal(value, "human-learning-loop")
+    if (key === "name") assert.equal(value, "hll")
     if (key === "description") assert.ok([...value].length <= 1024, "the description is longer than 1,024 characters")
   }
 })
@@ -105,7 +105,7 @@ test("the page holds every note, with its project, title and text", () => {
   const [note] = readNotes(dir)
   assert.deepEqual([note.id, note.project, note.title], ["Shop/page", "Shop", "首页是怎么做的"])
   assert.ok(note.md.startsWith("第一段。\n\n## 提示词"))
-  const script = fileURLToPath(new URL("../skills/human-learning-loop/scripts/loop.mjs", import.meta.url))
+  const script = fileURLToPath(new URL("../skills/hll/scripts/loop.mjs", import.meta.url))
   const out = execFileSync(process.execPath, [script, "page", "--home", dir], { encoding: "utf8" }).trim()
   const data = JSON.parse(/id="data">([\s\S]*?)<\/script>/.exec(fs.readFileSync(out, "utf8"))[1])
   assert.equal(data.lang, "zh")

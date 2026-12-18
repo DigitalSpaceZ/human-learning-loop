@@ -4,7 +4,7 @@
 
 **AI keeps getting better. Can the person directing it keep up?**
 
-Human Learning Loop is an add-on (a skill) for AI tools like Claude Code, Codex and Cursor. When the AI finishes something, it tells you how it was made and what you could say next.
+Human Learning Loop, HLL for short, is an add-on (a skill) for AI tools like Claude Code, Codex and Cursor. When the AI finishes something, say "HLL this": it tells you how the thing was made and what you could say next.
 
 ## Why this exists
 
@@ -16,7 +16,7 @@ AI is like a very fast horse. It still needs a rider who understands it and know
 
 People who build with AI talk about two steps: build it, then verify it. I think there has to be a third: **learn from it.** Every time AI moves a project forward, it should bring the person directing it forward too. Otherwise you end up with an AI that can do everything and a person who understands nothing. A partnership like that won't last.
 
-Human Learning Loop is that third step.
+HLL is that third step.
 
 ## Has this happened to you?
 
@@ -45,7 +45,7 @@ You've designed an AI librarian for a website. Something about her feels cold, a
 In Claude Code (2.1.275 or later):
 
 ```
-/plugin install human-learning-loop --marketplace DigitalSpaceZ/human-learning-loop
+/plugin install hll --marketplace DigitalSpaceZ/human-learning-loop
 ```
 
 In Codex, Cursor, OpenCode and [dozens of other AI tools](https://github.com/vercel-labs/skills/blob/main/docs/agents.md):
@@ -58,9 +58,9 @@ npx skills add DigitalSpaceZ/human-learning-loop
 
 **Right after a piece of work**, pick one thing you're curious about and ask:
 
-> /human-learning-loop Why did you put the example before the list of features? Show me both openings, and teach me how to judge which works better for a first-time reader.
+> /hll Why did you put the example before the list of features? Show me both openings, and teach me how to judge which works better for a first-time reader.
 
-**To take your time with it**, open a second conversation in the same project and start with `/human-learning-loop`. It reads the notes first, then takes your questions, and writes both questions and answers back into the notes.
+**To take your time with it**, open a second conversation in the same project and start with `/hll`. It reads the notes first, then takes your questions, and writes both questions and answers back into the notes.
 
 **To have it in every answer**, say yes when it offers a short text for your `CLAUDE.md` or `AGENTS.md`. Installing it isn't enough. For simple questions the AI often doesn't reach for it: in a test with eight ways of asking in Chinese, twice each, it did so 6 times out of 16.
 

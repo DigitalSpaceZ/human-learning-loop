@@ -4,7 +4,7 @@
 
 **AI 一直在变强。指挥它的人，跟得上吗？**
 
-Human Learning Loop 是给 Claude Code、Codex、Cursor 这类 AI 工具装的一个扩展（skill）。AI 每做完一件事，就讲给你听：是怎么做的，下一句你可以怎么说。
+Human Learning Loop，简称 HLL，是给 Claude Code、Codex、Cursor 这类 AI 工具装的一个扩展（skill）。AI 做完一件事，你说一句“HLL 一下”，它就讲给你听：是怎么做的，下一句你可以怎么说。
 
 ## 为什么做这个
 
@@ -16,7 +16,7 @@ Human Learning Loop 是给 Claude Code、Codex、Cursor 这类 AI 工具装的�
 
 现在用 AI 做东西，大家讲两步：先做出来（build），再检查对不对（verify）。我觉得必须再加一环：**人也要跟着学（learn）。** AI 每把项目往前推一步，也该把指挥它的人往前带一步。不然 AI 什么都会，人什么都看不懂，这样的搭档走不远。
 
-Human Learning Loop 就是加上去的这一环。
+HLL 就是加上去的这一环。
 
 ## 你是不是也遇到过
 
@@ -45,7 +45,7 @@ Human Learning Loop 就是加上去的这一环。
 在 Claude Code（2.1.275 以上）里：
 
 ```
-/plugin install human-learning-loop --marketplace DigitalSpaceZ/human-learning-loop
+/plugin install hll --marketplace DigitalSpaceZ/human-learning-loop
 ```
 
 在 Codex、Cursor、OpenCode 和[其他几十种 AI 工具](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)里：
@@ -58,9 +58,9 @@ npx skills add DigitalSpaceZ/human-learning-loop
 
 **刚做完一件事**，挑一个你好奇的地方问：
 
-> /human-learning-loop 你为什么把例子放在功能列表前面？给我看看两种开头，教我怎么判断哪种更适合第一次来的读者。
+> /hll 你为什么把例子放在功能列表前面？给我看看两种开头，教我怎么判断哪种更适合第一次来的读者。
 
-**想慢慢问**，就在同一个项目里另开一个对话，第一句输入 `/human-learning-loop`。它先读笔记，再听你问，问和答都会记回笔记里。
+**想慢慢问**，就在同一个项目里另开一个对话，第一句输入 `/hll`。它先读笔记，再听你问，问和答都会记回笔记里。
 
 **想让每次回答都这样**，它会给你一小段话，你点头以后才写进 `CLAUDE.md` 或 `AGENTS.md`。光装上还不够。问题一简单，AI 就常常想不起来用它：我换了 8 种中文问法，各试两次，16 次里只用上 6 次。
 

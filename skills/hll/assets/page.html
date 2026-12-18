@@ -126,7 +126,7 @@ function askOf(card) { return Math.min((card.picks || []).length, card.asks.leng
 {
 const T = {
   en: {
-    title: (n) => (n === 1 ? "How one piece of work was made" : `How ${n} pieces of work were made`), empty: "The notebook is empty", emptyLead: "Work on something with the human-learning-loop skill, and its first note appears here.",
+    title: (n) => (n === 1 ? "How one piece of work was made" : `How ${n} pieces of work were made`), empty: "The notebook is empty", emptyLead: "Work on something with the hll skill, and its first note appears here.",
     lead: "Ask anything here. It stays out of the conversation that does the work.", about: "About", all: "All notes", label: "Your question", hint: "Why was it done this way? What would happen if…? How do I say that I want it different?",
     ask: "Ask", thinking: "Thinking…", cost: "Answered by your own Claude from the note. Question and answer are kept with this page.", copy: "Copy for the study", copied: "Copied", study: "A file can't ask an AI. Paste this into a second conversation in the same folder: that one is your study.",
     cut: "The answer was cut short.", failed: "No answer came. Try again in a minute.", notes: "Notes", more: "The whole note", askThis: "Ask about this", asked: "Asked so far", none: "Nothing yet.",
@@ -134,7 +134,7 @@ const T = {
     stamp: { called: "CALLED IT", again: "NOT THIS TIME", yours: "YOURS", new: "NOT ASKED" }, error: "The data in this page can't be read"
   },
   zh: {
-    title: (n) => (n === 1 ? "这件事是怎么做出来的" : `${n} 件事，是怎么做出来的`), empty: "笔记本还是空的", emptyLead: "用 human-learning-loop 做一件事，第一篇笔记就会出现在这里。",
+    title: (n) => (n === 1 ? "这件事是怎么做出来的" : `${n} 件事，是怎么做出来的`), empty: "笔记本还是空的", emptyLead: "用 HLL 做一件事，第一篇笔记就会出现在这里。",
     lead: "想知道什么就在这里问，不会混进干活的对话。", about: "问哪一篇", all: "全部笔记", label: "你的问题", hint: "为什么这样做？如果换成……会怎样？我想改成另一种感觉，该怎么说？",
     ask: "问", thinking: "正在想……", cost: "由你自己的 Claude 看着笔记回答，问和答都跟着这一页保存。", copy: "复制，去书房问", copied: "已复制", study: "文件自己不会问 AI。把它贴进同一个文件夹里的第二个对话，那里就是你的书房。",
     cut: "回答被截断了。", failed: "没有等到回答，过一分钟再试。", notes: "笔记", more: "整篇笔记", askThis: "问这一篇", asked: "问过的", none: "还没有。",
@@ -200,7 +200,7 @@ const start = () => {
   }
   const copy = async (q) => {
     const note = notes.find((n) => n.id === $("about").value)
-    const text = `/human-learning-loop ${note.title}: ${q}`
+    const text = `/hll ${note.title}: ${q}`
     try { await navigator.clipboard.writeText(text); $("go").textContent = t.copied } catch { $("question").value = text; $("question").select() }
   }
   const ask = async (q) => {
